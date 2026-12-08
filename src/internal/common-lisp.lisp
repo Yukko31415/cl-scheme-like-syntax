@@ -3,9 +3,8 @@
 (in-package #:cl-scheme-like-syntax.internal/common-lisp)
 
 
-;; --------------------------------------------
-;;;; 3. Evaluation and Compilation Dictionary
-;; --------------------------------------------
+;;;; ----------------------------------------
+;; 3. Evaluation and Compilation Dictionary
 
 
 (export
@@ -39,15 +38,16 @@
    optimize
    special
    locally
-   the
-   ;; special-operator-p
+   the))
+
+(export
+ '(;; special-operator-p
    ;; constantp
    ))
 
 
-;; -----------------------------------
-;;;; 4. Types and Classes Dictionary 
-;; -----------------------------------
+;;;; -------------------------------
+;; 4. Types and Classes Dictionary
 
 
 (export
@@ -97,9 +97,8 @@
 
 
 
-;; ---------------------------------------
-;;;; 5. Data and Control Flow Dictionary
-;; ---------------------------------------
+;;;; -----------------------------------
+;; 5. Data and Control Flow Dictionary
 
 
 (export
@@ -130,7 +129,7 @@
 
 (export
  '(fdefinition ;; fboundp
-   fmakunbound
+   ;; fmakunbound
    function-lambda-expression))
 
 (export
@@ -200,9 +199,8 @@
 
 
 
-;; ---------------------------
-;;;; 6. Iteration Dictionary
-;; ---------------------------
+;;;; -----------------------
+;; 6. Iteration Dictionary
 
 
 (export
@@ -215,9 +213,10 @@
    loop-finish))
 
 
-;; -------------------------
-;;;; 7. Objects Dictionary
-;; -------------------------
+;;;; ---------------------
+;; 7. Objects Dictionary
+
+
 
 (export
  '(defclass
@@ -228,7 +227,7 @@
 (export
  '(;; slot-boundp
    ;; slot-exists-p
-   slot-makunbound
+   ;; slot-makunbound
    slot-missing
    slot-unbound
    ;; slot-value
@@ -273,10 +272,8 @@
    ))
 
 
-
-;; ----------------------------
-;;;; 8. Structures Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 8. Structures Dictionary
 
 
 (export
@@ -284,9 +281,8 @@
    copy-structure))
 
 
-;; ----------------------------
-;;;; 9. Conditions Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 9. Conditions Dictionary
 
 
 (export
@@ -343,9 +339,9 @@
    use-value))
 
 
-;; -------------------------
-;;;; 10. Symbols Dictionaly
-;; -------------------------
+;;;; ----------------------
+;; 10. Symbols Dictionaly
+
 
 
 (export
@@ -371,9 +367,8 @@
    unbound-variable))
 
 
-;; --------------------------
-;;;; 11. Packages Dictionary 
-;; --------------------------
+;;;; -----------------------
+;; 11. Packages Dictionary 
 
 
 (export
@@ -411,11 +406,8 @@
    package-error-package))
 
 
-
-
-;; --------------------------
-;;;; 12. Numbers Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 12. Numbers Dictionary
 
 
 (export
@@ -487,13 +479,18 @@
 
 (export
  '(boole
-   boole-1 boole-2
-   boole-and boole-andc1 boole-andc2
-   boole-c1  boole-c2
+   boole-1
+   boole-2
+   boole-and
+   boole-andc1
+   boole-andc2
+   boole-c1
+   boole-c2
    boole-clr
    boole-eqv
    boole-ior
-   boole-nand boole-nor
+   boole-nand
+   boole-nor
    boole-orc1
    boole-orc2
    boole-set
@@ -557,9 +554,8 @@
 
 
 
-;; -----------------------------
-;;;; 13. Characters Dictionary
-;; -----------------------------
+;;;; -------------------------
+;; 13. Characters Dictionary
 
 
 (export
@@ -600,11 +596,9 @@
    ))
 
 
+;;;; ---------------------
+;; 14. Conses Dictionary
 
-
-;; -------------------------
-;;;; 14. Conses Dictionary
-;; -------------------------
 
 
 (export
@@ -707,10 +701,8 @@
 
 
 
-
-;; ------------------------
-;;;; 15. Arrays Dictionary
-;; ------------------------
+;;;; ---------------------
+;; 15. Arrays Dictionary
 
 
 (export
@@ -770,9 +762,8 @@
 
 
 
-;; --------------------------
-;;;; 16. Strings Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 16. Strings Dictionary
 
 
 (export
@@ -807,9 +798,8 @@
    ))
 
 
-;; ----------------------------
-;;;; 17. Sequences Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 17. Sequences Dictionary
 
 
 (export
@@ -856,9 +846,8 @@
 
 
 
-;; ------------------------------
-;;;; 18. Hash Tables Dictionary
-;; ------------------------------
+;;;; --------------------------
+;; 18. Hash Tables Dictionary
 
 
 (export
@@ -884,9 +873,8 @@
    sxhash))
 
 
-;; ----------------------------
-;;;; 19. Filenames Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 19. Filenames Dictionary
 
 
 (export
@@ -923,9 +911,8 @@
    merge-pathnames))
 
 
-;; ------------------------
-;;;; 20. Files Dictionary
-;; ------------------------
+;;;; --------------------
+;; 20. Files Dictionary
 
 
 (export
@@ -941,9 +928,9 @@
    file-error-pathname))
 
 
-;; --------------------------
-;;;; 21. Streams Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 21. Streams Dictionary
+
 
 (export
  '(stream ;; streamp
@@ -1043,10 +1030,8 @@
 
 
 
-
-;; --------------------------
-;;;; 22. Printer Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 22. Printer Dictionary
 
 
 (export
@@ -1099,9 +1084,8 @@
    *print-right-margin*))
 
 
-;; -------------------------
-;;;; 23. Reader Dictionary
-;; -------------------------
+;;;; ---------------------
+;; 23. Reader Dictionary
 
 
 
@@ -1134,9 +1118,8 @@
    *readtable*))
 
 
-;; --------------------------------------
-;;;; 24. System Construction Dictionary 
-;; --------------------------------------
+;;;; ----------------------------------
+;; 24. System Construction Dictionary 
 
 
 (export
@@ -1160,9 +1143,8 @@
    *modules*))
 
 
-;; ------------------------------
-;;;; 25. Environment Dictionary
-;; ------------------------------
+;;;; --------------------------
+;; 25. Environment Dictionary
 
 
 (export
@@ -1219,9 +1201,8 @@
    software-version))
 
 
-;; ----------
-;;;; Others
-;; ----------
+;;;; ------
+;; Others
 
 
 (export
