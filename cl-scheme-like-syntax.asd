@@ -4,7 +4,7 @@
 ;;;
 ;;; Copyright (C) 2026 Yukko
 
-(asdf:defsystem #:cl-scheme-like-syntax
+(asdf:defsystem :cl-scheme-like-syntax
   :description "A basic application."
   :author      "Yukko"
   :license     "MIT"
@@ -27,3 +27,15 @@
 		 (:file "string")
 		 (:file "number")
 		 (:file "srfis")))))
+
+(asdf:defsystem :cl-scheme-like-syntax/tests
+  :depends-on (:cl-scheme-like-syntax :parachute)
+  :serial t
+  :perform (test-op (op c)
+		    (unless (uiop:symbol-call :parachute :test :cl-sls/tests)
+		      (error "Tests failed")))
+
+  :components
+  ((:module "tests"
+    :components ((:file "package")
+		 (:file "main")))))
