@@ -3,9 +3,8 @@
 (in-package #:cl-scheme-like-syntax.internal/common-lisp)
 
 
-;; --------------------------------------------
-;;;; 1. Evaluation and Compilation Dictionary
-;; --------------------------------------------
+;;;; ----------------------------------------
+;; 3. Evaluation and Compilation Dictionary
 
 
 (export
@@ -39,24 +38,20 @@
    optimize
    special
    locally
-   the
-   special-operator-p
-   constantp))
+   the))
 
-(unexport
- '(special-operator-p
-   constantp))
-
+(export
+ '(;; special-operator-p
+   ;; constantp
+   ))
 
 
-;; -----------------------------------
-;;;; 2. Types and Classes Dictionary 
-;; -----------------------------------
+;;;; -------------------------------
+;; 4. Types and Classes Dictionary
 
 
 (export
- '(nil
-   boolean
+ '(boolean
    function
    compiled-function
    generic-function
@@ -70,131 +65,142 @@
    structure-object
    standard-object
    method-combination
-   t
    satisfies
-   member
-   not and or
-   values
-   eql
    coerce
    deftype
-   subtypep
    type-of
-   typep
    type-error
    type-error-datum
    type-error-expected-type
    simple-type-error))
 
-(unexport
- '(subtypep typep))
+(export
+ '(;; member not and or
+   ))
+
+(export
+ '(;; t nil
+   ))
+
+(export
+ '(;; eql
+   ))
+
+(export
+ '(;; values
+   ))
+
+(export
+ '(;; subtypep
+   ;; typep
+   ))
 
 
-;; ---------------------------------------
-;;;; 3. Data and Control Flow Dictionary
-;; ---------------------------------------
+
+;;;; -----------------------------------
+;; 5. Data and Control Flow Dictionary
 
 
 (export
- '(apply
-   defun fdefinition fboundp
-   fmakunbound
-   flet
-   labels
-   macrolet
-   funcall
-   function
-   function-lambda-expression
-   functionp
-   compiled-function-p
-   call-arguments-limit
+ '(;; setq psetq
+   ))
+
+(export
+ '(setf
+   define-modify-macro
+   ;; defsetf
+   ;; define-setf-expander
+   ;; get-setf-expansion
+   ;; psetf
+   ;; shiftf
+   ;; rotatef
+   ))
+
+
+(export
+ '(defun defparameter defvar defconstant))
+
+(export '(apply funcall))
+
+(export
+ '(function ;; functionp
+   ;; compiled-function-p
+   ))
+
+(export
+ '(fdefinition ;; fboundp
+   ;; fmakunbound
+   function-lambda-expression))
+
+(export
+ '(call-arguments-limit
    lambda-list-keywords
-   lambda-parameters-limit
-   defconstant
-   defparameter
-   defvar destructuring-bind let
-   let*
-   progv
-   setq psetq
+   lambda-parameters-limit))
+
+
+(export
+ '(progv
    block
    catch go
    return-from
    return
    tagbody
-   throw unwind-protect not
-   t
-   eq eql
-   equal equalp
-   identity
-   complement
-   constantly
-   every
-   some
-   notevery
-   notany
-   and cond if or when unless case ccase
-   ecase
-   typecase
-   ctypecase
-   etypecase
-   multiple-value-bind
-   multiple-value-call
-   multiple-value-list
-   multiple-value-prog1
-   multiple-value-setq
-   values
-   values-list
-   multiple-values-limit
-   nth-value
-   prog
-   prog*
-   prog1
-   prog2
-   progn
-   define-modify-macro
-   defsetf
-   define-setf-expander
-   get-setf-expansion
-   setf
-   psetf
-   shiftf
-   rotatef
-   control-error
+   throw unwind-protect))
+
+(export '(prog prog* prog1 prog2 progn))
+
+(export
+ '(flet
+   labels
+   macrolet
+   let
+   let*
+   destructuring-bind))
+
+
+(export
+ '(values nth-value
+   ;; values-list
+   ))
+
+(export
+ '(;; multiple-value-bind
+   ;; multiple-value-call
+   ;; multiple-value-list
+   ;; multiple-value-prog1
+   ;; multiple-value-setq
+   multiple-values-limit))
+
+
+(export '(nil t))
+
+(export '(not and or))
+
+(export '(identity complement constantly))
+
+(export '(eq eql equal equalp))
+
+(export
+ '(cond if
+   when unless
+   case     ccase     ecase
+   typecase ctypecase etypecase))
+
+(export
+ '(every notevery
+   some notany))
+
+
+
+(export
+ '(control-error
    program-error
    undefined-function))
 
-(unexport
- '(setq
-   psetq))
-
-(unexport
- '(rotatef
-   shiftf
-   psetf
-   defsetf
-   get-setf-expansion
-   define-setf-expander))
-
-(unexport
- '(fboundp functionp
-   compiled-function-p
-   eq eql
-   equal equalp))
-
-(unexport
- '(values-list
-   multiple-value-list))
-
-(unexport
- '(multiple-value-bind
-   multiple-value-setq
-   multiple-value-call
-   multiple-value-prog1))
 
 
-;; ---------------------------
-;;;; 4. Iteration Dictionary
-;; ---------------------------
+;;;; -----------------------
+;; 6. Iteration Dictionary
 
 
 (export
@@ -207,29 +213,35 @@
    loop-finish))
 
 
-;; -------------------------
-;;;; 5. Objects Dictionary
-;; -------------------------
+;;;; ---------------------
+;; 7. Objects Dictionary
 
+
+
+(export
+ '(defclass
+   defgeneric
+   defmethod
+   define-method-combination))
+
+(export
+ '(;; slot-boundp
+   ;; slot-exists-p
+   ;; slot-makunbound
+   slot-missing
+   slot-unbound
+   ;; slot-value
+   ))
 
 (export
  '(function-keywords
    ensure-generic-function
-   documentation
-   generic-function-class
-   method-class
    allocate-instance
    reinitialize-instance
    shared-initialize
    update-instance-for-different-class
    update-instance-for-redefined-class
    change-class
-   slot-boundp
-   slot-exists-p
-   slot-makunbound
-   slot-missing
-   slot-unbound
-   slot-value
    method-qualifiers
    no-applicable-method
    no-next-method
@@ -238,19 +250,8 @@
    make-instances-obsolete
    make-load-form
    make-load-form-saving-slots
-   with-accessors
-   with-slots
-   defclass
-   defgeneric
-   defmethod
    find-class
-   next-method-p			; this is local function
-   call-method
-   make-method
-   call-next-method
    compute-applicable-methods
-   define-method-combination
-   define-method-combination
    find-method
    add-method
    initialize-instance
@@ -259,16 +260,20 @@
    unbound-slot
    unbound-slot-instance))
 
-(unexport
- '(slot-boundp slot-exists-p))
+(export
+ '(with-accessors
+   with-slots))
 
-(unexport
- '(slot-value))
+(export
+ '(next-method-p			; this is local function
+   call-method				; same
+   make-method				; same
+   call-next-method			; same
+   ))
 
 
-;; ----------------------------
-;;;; 6. Structures Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 8. Structures Dictionary
 
 
 (export
@@ -276,9 +281,8 @@
    copy-structure))
 
 
-;; ----------------------------
-;;;; 7. Conditions Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 9. Conditions Dictionary
 
 
 (export
@@ -335,49 +339,36 @@
    use-value))
 
 
-;; -------------------------
-;;;; 8. Symbols Dictionaly
-;; -------------------------
+;;;; ----------------------
+;; 10. Symbols Dictionaly
+
 
 
 (export
  '(symbol
    keyword
-   symbolp
-   keywordp
-   make-symbol
+   ;; symbolp
+   ;; keywordp
+   ;; make-symbol
    copy-symbol
    gensym
    *gensym-counter*
    gentemp
    symbol-function
-   symbol-name
+   ;; symbol-name
    symbol-package
    symbol-plist
    symbol-value
    get
-   remprop
-   boundp
-   makunbound
-   set
+   ;; remprop
+   ;; boundp
+   ;; makunbound
+   ;; set
    unbound-variable))
 
-(unexport
- '(remprop
-   makunbound
-   set))
 
-(unexport
- '(symbolp keywordp boundp))
-
-(unexport
- '(make-symbol
-   symbol-name))
-
-
-;; --------------------------
-;;;; 9. Packages Dictionary 
-;; --------------------------
+;;;; -----------------------
+;; 11. Packages Dictionary 
 
 
 (export
@@ -409,106 +400,85 @@
    package-shadowing-symbols
    package-use-list
    package-used-by-list
-   packagep
+   ;; packagep
    *package*
    package-error
    package-error-package))
 
-(unexport
- '(packagep))
 
-
-;; --------------------------
-;;;; 10. Numbers Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 12. Numbers Dictionary
 
 
 (export
- '(number
-   complex
-   real
-   float
-   short-float
-   single-float
-   double-float
-   long-float
-   rational
-   ratio
-   integer
-   signed-byte
-   unsigned-byte
-   mod
-   bit
-   fixnum
-   bignum
-   = /= < > <= >= max
-   min
-   minusp plusp zerop
-   floor
-   ffloor
-   ceiling
-   fceiling
-   truncate
-   ftruncate
-   round
-   fround
-   sin
-   cos
-   tan
-   asin
-   acos
-   atan
+ '(short-float single-float double-float long-float
+   signed-byte unsigned-byte bit
+   fixnum bignum))
+
+(export
+ '(number       ;; numberp
+   complex      ;; complexp
+   real         ;; realp
+   rational     ;; rationalp
+   integer      ;; integerp
+   float        ;; floatp
+   random-state ;; random-state-p
+   ))
+
+(export
+ '(;; minusp zerop plusp
+   ;; evenp oddp
+   ;; logbitp
+   ))
+
+(export '(= /= < > <= >=))
+
+(export '(+ - * / signum))
+
+(export
+ '(1+ ;; incf
+   1- ;; decf
+   ))
+
+(export
+ '(sin   cos   tan
+   asin  acos  atan
+   sinh  cosh  tanh
+   asinh acosh atanh
    pi
-   sinh
-   cosh
-   tanh
-   asinh
-   acosh
-   atanh
-   *
-   +
-   -
-   -
-   /
-   /
-   1+ 1- abs
-   evenp
-   oddp
-   exp
-   expt
-   gcd
-   incf decf lcm
-   log
-   mod
-   rem
-   signum
-   sqrt
-   isqrt
-   random-state
-   make-random-state
-   random
-   random-state-p
-   *random-state*
-   numberp
    cis
-   complex
-   complexp
-   conjugate
-   phase
-   realpart
-   imagpart
-   upgraded-complex-part-type
-   realp
-   numerator
-   denominator
-   rational
-   rationalize
-   rationalp
-   ash
-   integer-length
-   integerp
-   parse-integer
-   boole
+   conjugate phase
+   realpart  imagpart
+   upgraded-complex-part-type))
+
+(export '(max min))
+
+(export
+ '(floor    ffloor
+   ceiling  fceiling
+   truncate ftruncate
+   round    fround))
+
+(export '(exp expt))
+
+(export '(abs gcd lcm))
+
+(export '(rem mod))
+
+(export '(log sqrt isqrt))
+
+(export '(random make-random-state *random-state*))
+
+(export
+ '(numerator denominator
+   rationalize))
+
+(export '(ash integer-length))
+
+(export '(parse-integer))
+
+(export
+ '(boole
    boole-1
    boole-2
    boole-and
@@ -524,73 +494,56 @@
    boole-orc1
    boole-orc2
    boole-set
-   boole-xor
-   logand
-   logandc1
-   logandc2
-   logeqv
-   logior
-   lognand
-   lognor
-   lognot
-   logorc1
-   logorc2
-   logxor
-   logbitp
-   logcount
-   logtest
-   byte
+   boole-xor))
+
+(export
+ '(logand   logandc1 logandc2
+   logeqv   logior
+   lognand  lognor   lognot
+   logorc1  logorc2  logxor
+   logcount logtest))
+
+(export
+ '(byte
    byte-size
    byte-position
    deposit-field
    dpb
-   ldb
-   ldb-test
-   mask-field
-   most-positive-fixnum
-   most-negative-fixnum
-   decode-float
+   ldb ldb-test
+   mask-field))
+
+(export
+ '(most-positive-fixnum
+   most-negative-fixnum))
+
+(export
+ '(most-positive-short-float  least-positive-short-float  least-positive-normalized-short-float
+   most-positive-double-float least-positive-double-float least-positive-normalized-double-float
+   most-positive-long-float   least-positive-long-float   least-positive-normalized-long-float
+   most-positive-single-float least-positive-single-float least-positive-normalized-single-float
+   most-negative-short-float  least-negative-short-float  least-negative-normalized-short-float
+   most-negative-single-float least-negative-single-float least-negative-normalized-single-float
+   most-negative-double-float least-negative-double-float least-negative-normalized-double-float
+   most-negative-long-float   least-negative-long-float   least-negative-normalized-long-float))
+
+(export
+ '(short-float-epsilon  short-float-negative-epsilon
+   single-float-epsilon single-float-negative-epsilon
+   double-float-epsilon double-float-negative-epsilon
+   long-float-epsilon   long-float-negative-epsilon))
+
+(export
+ '(decode-float
    scale-float
    float-radix
    float-sign
    float-digits
    float-precision
-   integer-decode-float
-   float
-   floatp
-   most-positive-short-float
-   least-positive-short-float
-   least-positive-normalized-short-float
-   most-positive-double-float
-   least-positive-double-float
-   least-positive-normalized-double-float
-   most-positive-long-float
-   least-positive-long-float
-   least-positive-normalized-long-float
-   most-positive-single-float
-   least-positive-single-float
-   least-positive-normalized-single-float
-   most-negative-short-float
-   least-negative-short-float
-   least-negative-normalized-short-float
-   most-negative-single-float
-   least-negative-single-float
-   least-negative-normalized-single-float
-   most-negative-double-float
-   least-negative-double-float
-   least-negative-normalized-double-float
-   most-negative-long-float
-   least-negative-long-float
-   least-negative-normalized-long-float
-   short-float-epsilon
-   short-float-negative-epsilon
-   single-float-epsilon
-   single-float-negative-epsilon
-   double-float-epsilon
-   double-float-negative-epsilon
-   long-float-epsilon
-   long-float-negative-epsilon
-   arithmetic-error
+   integer-decode-float))
+
+
+(export
+ '(arithmetic-error
    arithmetic-error-operands
    arithmetic-error-operation
    division-by-zero
@@ -599,307 +552,178 @@
    floating-point-overflow
    floating-point-underflow))
 
-(unexport
- '(decf
-   incf))
-
-(unexport
- '(minusp plusp oddp evenp
-   zerop random-state-p
-   numberp
-   complexp
-   realp
-   rationalp
-   integerp
-   logbitp
-   floatp))
 
 
-;; -----------------------------
-;;;; 11. Characters Dictionary
-;; -----------------------------
+;;;; -------------------------
+;; 13. Characters Dictionary
 
 
 (export
  '(character
    base-char
    standard-char
-   extended-char
-   char=
-   char/=
-   char<
-   char>
-   char<=
-   char>=
-   char-equal
-   char-not-equal
-   char-lessp
-   char-greaterp
-   char-not-greaterp
-   char-not-lessp
-   character
-   characterp
-   alpha-char-p
-   alphanumericp
-   digit-char
-   digit-char-p
-   graphic-char-p
-   standard-char-p
+   extended-char 
    char-upcase
    char-downcase
-   upper-case-p
-   lower-case-p
-   both-case-p
-   char-code
-   char-int
-   code-char
-   char-code-limit
-   char-name
-   name-char))
+   char-code-limit))
 
-(unexport
- '(characterp
-   alpha-char-p
-   lower-case-p
-   upper-case-p
-   alphanumericp
-   both-case-p
-   graphic-char-p
-   standard-char-p
-   char=
-   char/=
-   char<
-   char>
-   char<=
-   char>=
-   char-equal
-   char-not-equal
-   char-lessp
-   char-greaterp
-   char-not-greaterp
-   char-not-lessp
-   digit-char-p))
+(export
+ '(;; characterp
+   ;; alpha-char-p
+   ;; upper-case-p
+   ;; lower-case-p
+   ;; both-case-p
+   ;; digit-char-p
+   ;; graphic-char-p
+   ;; standard-char-p
+   ;; alphanumericp
+   ))
 
-(unexport
- '(name-char
-   char-name
+(export
+ '(;; char=  char-equal
+   ;; char/= char-not-equal
+   ;; char<  char-greaterp
+   ;; char>  char-lessp
+   ;; char<= char-not-lessp
+   ;; char>= char-not-greaterp
+   ))
 
-   char-code 
-   code-char
-   char-int))
-
-(unexport
- '(digit-char))
+(export
+ '(;; char-name name-char
+   ;; char-code code-char
+   ;; char-int
+   ;; digit-char
+   ))
 
 
+;;;; ---------------------
+;; 14. Conses Dictionary
 
-;; -------------------------
-;;;; 12. Conses Dictionary
-;; -------------------------
 
 
 (export
- '(cons
-   consp
-   atom
-   rplaca
-   rplacd
-   car
-   cdr
-   caar
-   cadr
-   cdar
-   cddr
-   caaar
-   caadr
-   cadar
-   caddr
-   cdaar
-   cdadr
-   cddar
-   cdddr
-   caaaar
-   caaadr
-   caadar
-   caaddr
-   cadaar
-   cadadr
-   caddar
-   cadddr
-   cdaaar
-   cdaadr
-   cdadar
-   cdaddr
-   cddaar
-   cddadr
-   cdddar
-   cddddr
+ '(car cdr
+   caar cadr cdar cddr))
+
+(export
+ '(caaar
+   caadr cadar cdaar
+   cddar cdadr caddr
+   cdddr))
+
+(export
+ '(caaaar
+   caaadr caadar cadaar cdaaar
+   caaddr cadadr cdaadr
+   cddaar cdadar caddar
+   cdddar cddadr cdaddr cadddr
+   cddddr))
+
+(export
+ '(first second  third  fourth fifth
+   sixth seventh eighth ninth  tenth))
+
+(export
+ '(mapc mapcar  mapcan
+   mapl maplist mapcon))
+
+(export
+ '(cons list null))
+
+(export
+ '(atom
    copy-tree
-   sublis
-   nsublis
-   subst
-   subst-if
-   subst-if-not
-   nsubst
-   nsubst-if
-   nsubst-if-not
    tree-equal
    copy-list
-   list
    list*
    list-length
-   listp
    make-list
-   push
-   pop
-   first
-   second
-   third
-   fourth
-   fifth
-   sixth
-   seventh
-   eighth
-   ninth
-   tenth
-   nth
-   endp
-   null
-   nconc
-   append
-   revappend
-   nreconc
-   butlast
-   nbutlast
    last
    ldiff
-   tailp
-   nthcdr
    rest
    member
-   member-if
-   member-if-not
-   mapc
-   mapcar
-   mapcan
-   mapl
-   maplist
-   mapcon
    acons
    assoc
-   assoc-if
-   assoc-if-not
    copy-alist
    pairlis
    rassoc
-   rassoc-if
-   rassoc-if-not
    get-properties
-   getf
-   remf
-   intersection
-   nintersection
-   adjoin
-   pushnew
-   set-difference
-   nset-difference
-   set-exclusive-or
-   nset-exclusive-or
-   subsetp
-   union
-   nunion))
-
-
-(unexport
- '(rplaca
-   rplacd
-   nsublis
-   nsubst
-   nsubst-if
-   nconc
-   nreconc
-   nbutlast
-   nintersection
-   nset-difference
-   nset-exclusive-or
-   nunion))
-
-(unexport
- '(remf
-   getf
-   push
-   pop
-   pushnew))
-
-(unexport
- '(consp listp endp
-   tailp
-   subsetp))
-
-
-(unexport
- '(nth
-   nthcdr))
-
-(unexport
- '(subst-if-not
-   nsubst-if-not 
-   member-if-not
-   assoc-if-not
-   rassoc-if-not))
-
-
-
-;; ------------------------
-;;;; 13. Array Dictionary
-;; ------------------------
+   adjoin))
 
 
 (export
- '(array
-   simple-array
-   vector
-   simple-vector
-   bit-vector
-   simple-bit-vector
-   make-array
-   initial-element
-   initial-contents
-   adjustable
+ '(;; rplaca rplacd
+   ))
+
+
+(export
+ '(sublis           ;; nsublis
+   append           ;; nconc
+   revappend        ;; nreconc
+   butlast          ;; nbutlast
+   intersection     ;; nintersection
+   set-difference   ;; nset-difference
+   set-exclusive-or ;; nset-exclusive-or
+   union            ;; nunion
+   ))
+
+(export
+ '(subst    ;; nsubst
+   subst-if ;; nsubst-if
+   ;; subst-if-not nsubst-if-not
+   ))
+
+(export
+ '(member-if ;; member-if-not
+   assoc-if  ;; assoc-if-not
+   rassoc-if ;; rassoc-if-not
+   ))
+
+(export
+ '(;; remf
+   ;; getf
+   ;; push
+   ;; pop
+   ;; pushnew
+   ))
+
+(export
+ '(;; consp listp
+   ;; endp tailp
+   ;; subsetp
+   ))
+
+(export
+ '(;; nth
+   ;; nthcdr
+   ))
+
+
+
+
+;;;; ---------------------
+;; 15. Arrays Dictionary
+
+
+(export
+ '(make-array
    fill-pointer
-   displaced-to
-   displaced-index-offset
    adjust-array
-   initial-element
-   initial-contents
    fill-pointer
-   displaced-to
-   displaced-index-offset
-   adjustable-array-p
-   aref
    array-dimension
    array-dimensions
    array-element-type
-   array-has-fill-pointer-p
    array-displacement
-   array-in-bounds-p
    array-rank
    array-row-major-index
    array-total-size
-   arrayp
    fill-pointer
-   row-major-aref
    upgraded-array-element-type
    array-dimension-limit
    array-rank-limit
    array-total-size-limit
-   simple-vector-p
    svref
-   vector
-   vector-pop
-   vector-push
    vector-push-extend
-   vectorp
    bit
    sbit
    bit-and
@@ -912,237 +736,183 @@
    bit-orc1
    bit-orc2
    bit-xor
-   bit-not
-   bit-vector-p
-   simple-bit-vector-p))
-
-(unexport
- '(vector-pop vector-push))
-
-(unexport
- '(adjustable-array-p
-   array-has-fill-pointer-p
-   array-in-bounds-p
-   arrayp
-   simple-vector-p
-   vectorp
-   bit-vector-p
-   simple-bit-vector-p))
-
-(unexport
- '(aref
-   row-major-aref))
-
-
-;; --------------------------
-;;;; 14. Strings Dictionary
-;; --------------------------
+   bit-not))
 
 (export
- '(string
-   base-string
-   simple-string
+ '(;; vector-pop vector-push
+   ))
+
+(export
+ '(array             ;; arrayp
+   simple-array
+   vector            ;; vectorp
+   simple-vector     ;; simple-vector-p
+   bit-vector        ;; bit-vector-p
+   simple-bit-vector ;; simple-bit-vector-p
+   
+   ;; adjustable-array-p
+   ;; array-has-fill-pointer-p
+   ;; array-in-bounds-p
+   ))
+
+(export
+ '(;; aref
+   ;; row-major-aref
+   ))
+
+
+
+;;;; ----------------------
+;; 16. Strings Dictionary
+
+
+(export
+ '(string        ;; stringp
+   simple-string ;; simple-string-p
+   ))
+
+(export
+ '(base-string
    simple-base-string
-   simple-string-p
    char
    schar
-   string
-   string-upcase
-   string-downcase
-   string-capitalize
-   nstring-upcase
-   nstring-downcase
-   nstring-capitalize
    string-trim
    string-left-trim
    string-right-trim
-   string=
-   string/=
-   string<
-   string>
-   string<=
-   string>=
-   string-equal
-   string-not-equal
-   string-lessp
-   string-greaterp
-   string-not-greaterp
-   string-not-lessp
-   stringp
    make-string))
 
-(unexport
- '(nstring-upcase
-   nstring-downcase
-   nstring-capitalize))
-
-(unexport
- '(stringp
-   string=
-   string-equal
-   string/=
-   string-not-equal
-   string<
-   string-lessp
-   string>
-   string-greaterp
-   string<=
-   string-not-greaterp
-   string>=
-   string-not-lessp))
+(export
+ '(string-upcase     ;; nstring-upcase
+   string-downcase   ;; nstring-downcase
+   string-capitalize ;; nstring-capitalize
+   ))
 
 
-;; ----------------------------
-;;;; 15. Sequences Dictionary
-;; ----------------------------
+(export
+ '(string=  ;; string-equal
+   string/= ;; string-not-equal
+   string<  ;; string-greaterp
+   string>  ;; string-lessp
+   string<= ;; string-not-lessp
+   string>= ;; string-not-greaterp
+   ))
+
+
+;;;; ------------------------
+;; 17. Sequences Dictionary
 
 
 (export
  '(sequence
    copy-seq
    elt
-   fill
    make-sequence
    subseq
-   map
-   map-into
    reduce
-   count
-   count-if
-   count-if-not
    length
-   reverse
-   nreverse
-   sort
-   stable-sort
-   find
-   find-if
-   find-if-not
-   position
-   position-if
-   position-if-not
+   sort stable-sort
    search
-   key
-   end1
    mismatch
-   replace
-   substitute
-   test-not
-   end
-   substitute-if
-   substitute-if-not
-   nsubstitute
-   nsubstitute-if
-   nsubstitute-if-not
-   concatenate
-   merge
-   remove
-   remove-if
-   remove-if-not
-   delete
-   delete-if
-   delete-if-not
-   remove-duplicates
-   start
-   delete-duplicates
-   start))
+   concatenate))
 
-(unexport
- '(fill
-   map-into
-   nreverse
-   replace
-   nsubstitute
-   nsubstitute-if
-   merge
-   delete
-   delete-if
-   delete-duplicates))
+(export
+ '(;; fill replace merge
+   ))
 
-(unexport
- '(count-if-not
-   find-if-not
-   position-if-not
-   substitute-if-not
-   nsubstitute-if-not
-   remove-if-not
-   delete-if-not))
+(export
+ '(   substitute        ;; nsubstitute
+      substitute-if     ;; nsubstitute-if
+   ;; substitute-if-not    nsubstitute-if-not
+   ))
+
+(export
+ '(   remove        ;; delete
+      remove-if     ;; delete-if
+   ;; remove-if-not    delete-if-not
+   ))
+
+(export
+ '(count    count-if    ;; count-if-not
+   find     find-if	;; find-if-not
+   position position-if ;; position-if-not
+   ))
+
+(export
+ '(map               ;; map-into
+   reverse           ;; nreverse
+   remove-duplicates ;; delete-duplicates
+   ))
 
 
-;; ------------------------------
-;;;; 16. Hash Tables Dictionary
-;; ------------------------------
+
+
+;;;; --------------------------
+;; 18. Hash Tables Dictionary
 
 
 (export
- '(hash-table
-   make-hash-table
-   hash-table-p
+ '(hash-table ;; hash-table-p
+   ))
+
+(export
+ '(;; remhash clrhash
+   ))
+
+(export
+ '(;; gethash maphash
+   ))
+
+(export
+ '(make-hash-table
    hash-table-count
    hash-table-rehash-size
    hash-table-rehash-threshold
    hash-table-size
    hash-table-test
-   gethash
-   remhash
-   maphash
    with-hash-table-iterator
-   clrhash
    sxhash))
 
-(unexport
- '(remhash clrhash))
 
-(unexport
- '(hash-table-p))
-
-(unexport
- '(gethash
-   maphash))
-
-
-;; ----------------------------
-;;;; 17. Filenames Dictionary
-;; ----------------------------
+;;;; ------------------------
+;; 19. Filenames Dictionary
 
 
 (export
- '(pathname
+ '(pathname ;; pathnamep
    logical-pathname
-   pathname
-   make-pathname
-   pathnamep
-   pathname-host
+   ;; wild-pathname-p
+   ;; pathname-match-p
+   ))
+
+(export '(*default-pathname-defaults*))
+
+(export
+ '(pathname-host
    pathname-device
    pathname-directory
    pathname-name
    pathname-type
-   pathname-version
-   load-logical-pathname-translations
-   logical-pathname-translations
-   logical-pathname
-   *default-pathname-defaults*
-   namestring
+   pathname-version))
+
+(export
+ '(namestring
    file-namestring
    directory-namestring
    host-namestring
    enough-namestring
-   parse-namestring
-   wild-pathname-p
-   pathname-match-p
+   parse-namestring))
+
+(export
+ '(make-pathname
+   load-logical-pathname-translations
+   logical-pathname-translations
    translate-logical-pathname
    translate-pathname
    merge-pathnames))
 
-(unexport
- '(pathnamep
-   wild-pathname-p
-   pathname-match-p))
 
-
-;; ------------------------
-;;;; 18. Files Dictionary
-;; ------------------------
+;;;; --------------------
+;; 20. Files Dictionary
 
 
 (export
@@ -1158,103 +928,133 @@
    file-error-pathname))
 
 
-;; --------------------------
-;;;; 19. Streams Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 21. Streams Dictionary
 
 
 (export
- '(stream
-   broadcast-stream
+ '(stream ;; streamp
+   ;; input-stream-p
+   ;; output-stream-p
+   ;; open-stream-p
+   ;; interactive-stream-p
+   ))
+
+(export
+ '(broadcast-stream
    concatenated-stream
    echo-stream
    file-stream
    string-stream
    synonym-stream
-   two-way-stream
-   input-stream-p
-   output-stream-p
-   interactive-stream-p
-   open-stream-p
-   stream-element-type
-   streamp
-   read-byte
-   write-byte
-   peek-char
-   read-char
+   two-way-stream))
+
+(export
+ '(;; yes-or-no-p y-or-n-p
+   ))
+
+(export '(read-byte write-byte))
+
+(export
+ '(read-char write-char
    read-char-no-hang
-   terpri
-   fresh-line
-   unread-char
-   write-char
-   read-line
-   write-string
-   write-line
-   read-sequence
-   write-sequence
-   file-length
+   peek-char
+   unread-char))
+
+(export
+ '(terpri fresh-line
+   read-line write-line))
+
+(export '(write-string))
+
+(export '(read-sequence write-sequence))
+
+(export
+ '(file-length
    file-position
-   file-position
-   file-string-length
-   open
-   if-exists
-   stream-external-format
-   with-open-file
-   close
-   with-open-stream
-   listen
-   clear-input
-   finish-output
+   file-string-length))
+
+(export '(open close listen))
+
+(export '(with-open-file with-open-stream))
+
+(export
+ '(stream-element-type
+   stream-external-format))
+
+(export
+ '(finish-output
    force-output
-   clear-output
-   y-or-n-p
-   yes-or-no-p
-   make-synonym-stream
-   synonym-stream-symbol
-   broadcast-stream-streams
-   make-broadcast-stream
-   make-two-way-stream
+   clear-output clear-input))
+
+(export
+ '(make-synonym-stream
+   synonym-stream-symbol))
+
+(export
+ '(broadcast-stream-streams
+   make-broadcast-stream))
+
+(export
+ '(make-two-way-stream
    two-way-stream-input-stream
-   two-way-stream-output-stream
-   echo-stream-input-stream
+   two-way-stream-output-stream))
+
+(export
+ '(echo-stream-input-stream
    echo-stream-output-stream
-   make-echo-stream
-   concatenated-stream-streams
+   make-echo-stream))
+
+(export
+ '(concatenated-stream-streams
    make-concatenated-stream
-   get-output-stream-string
-   make-string-input-stream
-   make-string-output-stream
-   with-input-from-string
-   with-output-to-string
-   *debug-io*
+   get-output-stream-string))
+
+(export
+ '(make-string-input-stream  with-input-from-string
+   make-string-output-stream with-output-to-string))
+
+(export
+ '(*debug-io*
    *error-output*
    *query-io*
    *standard-input*
    *standard-output*
    *trace-output*
-   *terminal-io*
-   stream-error
+   *terminal-io*))
+
+(export
+ '(stream-error
    stream-error-stream
    end-of-file))
 
-(unexport
- '(input-stream-p
-   interactive-stream-p
-   open-stream-p
-   streamp
-   yes-or-no-p
-   y-or-n-p))
 
 
-
-;; --------------------------
-;;;; 20. Printer Dictionary
-;; --------------------------
+;;;; ----------------------
+;; 22. Printer Dictionary
 
 
 (export
+ '(formatter
+   print-object
+   print-unreadable-object
+   set-pprint-dispatch
+   write
+   length
+   prin1
+   princ
+   print
+   pprint
+   write-to-string
+   length
+   prin1-to-string
+   princ-to-string
+   print-not-readable
+   print-not-readable-object
+   format))
+
+(export
  '(copy-pprint-dispatch
-   formatter
    pprint-dispatch
    pprint-exit-if-list-exhausted
    pprint-fill
@@ -1264,23 +1064,10 @@
    pprint-logical-block
    pprint-newline
    pprint-pop
-   pprint-tab
-   print-object
-   print-unreadable-object
-   set-pprint-dispatch
-   write
-   length
-   pretty
-   prin1
-   princ
-   print
-   pprint
-   write-to-string
-   length
-   pretty
-   prin1-to-string
-   princ-to-string
-   *print-array*
+   pprint-tab))
+
+(export
+ '(*print-array*
    *print-base*
    *print-radix*
    *print-case*
@@ -1294,24 +1081,23 @@
    *print-pprint-dispatch*
    *print-pretty*
    *print-readably*
-   *print-right-margin*
-   print-not-readable
-   print-not-readable-object
-   format))
+   *print-right-margin*))
 
 
-;; -------------------------
-;;;; 21. Reader Dictionary
-;; -------------------------
+;;;; ---------------------
+;; 23. Reader Dictionary
+
 
 
 (export
- '(readtable
-   copy-readtable
+ '(readtable ;; readtablep
+   ))
+
+(export
+ '(copy-readtable
    make-dispatch-macro-character
    read
    read-preserving-whitespace
-   eof-value
    read-delimited-list
    read-from-string
    readtable-case
@@ -1322,20 +1108,18 @@
    set-macro-character
    set-syntax-from-char
    with-standard-io-syntax
-   *read-base*
+   reader-error))
+
+(export
+ '(*read-base*
    *read-default-float-format*
    *read-eval*
    *read-suppress*
-   *readtable*
-   reader-error))
-
-(unexport
- '(readtablep))
+   *readtable*))
 
 
-;; --------------------------------------
-;;;; 22. System Construction Dictionary 
-;; --------------------------------------
+;;;; ----------------------------------
+;; 24. System Construction Dictionary 
 
 
 (export
@@ -1343,9 +1127,11 @@
    print
    compile-file-pathname
    load
-   if-does-not-exist
    with-compilation-unit
-   *features*
+   provide require))
+
+(export
+ '(*features*
    *compile-file-pathname*
    *compile-file-truename*
    *load-pathname*
@@ -1354,82 +1140,90 @@
    *compile-verbose*
    *load-print*
    *load-verbose*
-   *modules*
-   provide require))
+   *modules*))
 
 
-;; ------------------------------
-;;;; 23. Environment Dictionary
-;; ------------------------------
+;;;; --------------------------
+;; 25. Environment Dictionary
 
+
+(export
+ '(;; -
+   ++ +++ ;; +
+   ** *** ;; *
+   // /// ;; /
+   ))
 
 (export
  '(decode-universal-time
    encode-universal-time
    get-universal-time
-   get-decoded-time
-   sleep
-   apropos
-   apropos-list
-   describe
-   describe-object
-   trace
-   untrace
-   step
-   time
-   internal-time-units-per-second
+   get-decoded-time))
+
+(export '(apropos apropos-list))
+
+(export '(describe describe-object))
+
+(export
+ '(internal-time-units-per-second
    get-internal-real-time
-   get-internal-run-time
+   get-internal-run-time))
+
+(export '(sleep))
+
+(export '(trace untrace step))
+
+(export
+ '(time
    disassemble
    documentation
-   room
-   ed
-   inspect
-   dribble
-   -
-   +
-   ++
-   +++
-   *
-   **
-   ***
-   /
-   //
-   ///
-   lisp-implementation-type
-   lisp-implementation-version
-   short-site-name
-   long-site-name
-   machine-instance
+   room))
+
+(export '(ed))
+
+(export '(inspect))
+
+(export '(dribble))
+
+(export '(user-homedir-pathname))
+
+(export '(short-site-name long-site-name))
+
+(export
+ '(lisp-implementation-type
+   lisp-implementation-version))
+
+(export
+ '(machine-instance
    machine-type
    machine-version
    software-type
-   software-version
-   user-homedir-pathname))
+   software-version))
 
 
-;; ----------
-;;;; Others
-;; ----------
+;;;; ------
+;; Others
 
 
 (export
  '(&whole
    &rest
-   otherwise
-   space
-   speed
    &environment
-   compilation-speed
    &allow-other-keys
-   compiler-macro
-   standard
    &body
    &key
    &optional
+   &aux))
+
+(export
+ '(otherwise
+   space
+   speed
+   compilation-speed
+   compiler-macro
+   standard
    structure
    variable
-   &aux
    debug
    safety))
 
