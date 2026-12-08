@@ -227,7 +227,7 @@
 (export
  '(;; slot-boundp
    ;; slot-exists-p
-   slot-makunbound
+   ;; slot-makunbound
    slot-missing
    slot-unbound
    ;; slot-value
