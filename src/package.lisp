@@ -76,18 +76,19 @@
 
 
 (uiop:define-package #:cl-scheme-like-syntax/bangs
-  (:use #:cl-scheme-like-syntax.internal/core
-	#:cl)
-  (:export #:vector-pop! #:vector-push!)
+    (:use #:cl-scheme-like-syntax.internal/core
+	  #:cl)
+  (:export #:make-function-unbound! #:setq! #:psetq!)
+  (:export #:make-slot-unbound!)
+  (:export #:remove-prop! #:make-unbound! #:set!)
   (:export #:set-car! #:set-cdr! #:sublis! #:subst! #:subst-if!
 	   #:append! #:revappend! #:butlast! #:intersection!
 	   #:set-difference! #:set-exclusive-or! #:union!)
+  (:export #:vector-pop! #:vector-push!)
   (:export #:string-upcase! #:string-downcase! #:string-capitalize!)
-  (:export #:remove-prop! #:make-unbound! #:set!)
   (:export #:fill! #:map! #:reverse! #:replace! #:substitute!
 	   #:substitute-if! #:merge! #:remove! #:remove-if! #:remove-duplicates!)
-  (:export #:hash-table-remove! #:hash-table-clear!)
-  (:export #:make-function-unbound! #:setq! #:psetq!))
+  (:export #:hash-table-remove! #:hash-table-clear!))
 
 
 

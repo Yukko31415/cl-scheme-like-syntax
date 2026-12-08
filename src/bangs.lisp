@@ -20,6 +20,12 @@
 (defmacro psetq! (&rest pairs)
   `(cl:psetq ,@pairs))
 
+;;;; ---------------------
+;; 7. Objects Dictionary
+
+
+(alias make-slot-unbound! slot-makunbound)
+
 
 ;;;; ---------------------
 ;; 8. Symbols Dictionary
