@@ -8,8 +8,8 @@
   :description "A basic application."
   :author      "Yukko"
   :license     "MIT"
-  :version     "0.1.0"
-  :depends-on  ("trivial-indent")
+  :version     "0.1.1"
+  :depends-on  (:trivial-indent)
   :serial t
   :components
   ((:module "src"
@@ -17,7 +17,6 @@
 		  :components ((:file "package")
 			       (:file "common-lisp")
 			       (:file "core")))
-		 
 		 (:file "package")
 		 (:file "predicates")
 		 (:file "places")
