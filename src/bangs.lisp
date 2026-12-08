@@ -5,13 +5,12 @@
 
 
 
-;; ---------------------------------------
-;;;; 3. Data and Control Flow Dictionary
-;; ---------------------------------------
+;;;; -----------------------------------
+;; 3. Data and Control Flow Dictionary
 
 
-;; `setq'は specil operator なので、エイリアスを登録することができない
-;; マクロとして登録することは可能だが、あまり行儀のいい方法ではないかも？
+;; `setq'は specil operator なので、エイリアスを登録することができない      ;;
+;; マクロとして登録することは可能だが、あまり行儀のいい方法ではないかも？   ;;
 
 (alias make-function-unbound! fmakunbound)
 
@@ -21,11 +20,15 @@
 (defmacro psetq! (&rest pairs)
   `(cl:psetq ,@pairs))
 
+;;;; ---------------------
+;; 7. Objects Dictionary
 
 
-;; -------------------------
-;;;; 8. Symbols Dictionary
-;; -------------------------
+(alias make-slot-unbound! slot-makunbound)
+
+
+;;;; ---------------------
+;; 8. Symbols Dictionary
 
 
 (aliases (remove-prop!    . remprop)
@@ -33,9 +36,8 @@
 	 (set!            . set))
 
 
-;; ------------------------
-;;;; 12. Conses Dictionary
-;; ------------------------
+;;;; ---------------------
+;; 12. Conses Dictionary
 
 
 (aliases (set-car!    . rplaca)
@@ -53,21 +55,16 @@
 	 (union!            . nunion))
 
 
-
-
-;; ------------------------
-;;;; 13. Arrays Dictionary
-;; ------------------------
+;;;; ---------------------
+;; 13. Arrays Dictionary
 
 
 (aliases (vector-pop!  . vector-pop)
 	 (vector-push! . vector-push))
 
 
-
-;; -------------------------
-;;;; 14. Strings Dictionary
-;; -------------------------
+;;;; ----------------------
+;; 14. Strings Dictionary
 
 
 (aliases (string-upcase!     . nstring-upcase)
@@ -75,9 +72,8 @@
 	 (string-capitalize! . nstring-capitalize))
 
 
-;; ---------------------------
-;;;; 15. Sequences Dictionary
-;; ---------------------------
+;;;; ------------------------
+;; 15. Sequences Dictionary
 
 
 (aliases (fill!              . fill)
@@ -93,9 +89,8 @@
 
 
 
-;; -----------------------------
-;;;; 16. Hash Tables Dictionary
-;; -----------------------------
+;;;; --------------------------
+;; 16. Hash Tables Dictionary
 
 
 (aliases (hash-table-remove! . remhash)
