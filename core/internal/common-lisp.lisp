@@ -1,6 +1,6 @@
 
 
-(in-package #:cl-scheme-like-syntax.internal/common-lisp)
+(cl:in-package cl-scheme-like-syntax//common-lisp.internal)
 
 
 ;;;; ----------------------------------------
@@ -353,7 +353,7 @@
    copy-symbol
    gensym
    *gensym-counter*
-   gentemp
+   ;; gentemp
    symbol-function
    ;; symbol-name
    symbol-package
@@ -1128,7 +1128,9 @@
    compile-file-pathname
    load
    with-compilation-unit
-   provide require))
+   ;; provide
+   ;; require
+   ))
 
 (export
  '(*features*
