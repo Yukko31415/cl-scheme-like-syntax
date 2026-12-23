@@ -7,7 +7,7 @@
 
 (uiop:define-package #:cl-scheme-like-syntax+t//package
     (:use #:cl))
-(in-package #:cl-sls+t//package)
+(in-package #:cl-scheme-like-syntax+t//package)
 
 
 (uiop:define-package cl-scheme-like-syntax+t//main
