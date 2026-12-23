@@ -5,6 +5,12 @@
 #| ----------------------- |#
 
 
-(uiop:define-package #:cl-scheme-like-syntax/tests
-    (:use #:cl-sls :parachute)
-  (:nicknames #:cl-sls/tests))
+(uiop:define-package #:cl-scheme-like-syntax+t//package
+    (:use #:cl))
+(in-package #:cl-sls+t//package)
+
+
+(uiop:define-package cl-scheme-like-syntax+t//main
+    (:nicknames cl-scheme-like-syntax+t)
+  (:use #:cl)
+  (:documentation "The test package for cl-sls."))
