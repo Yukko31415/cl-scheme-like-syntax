@@ -82,7 +82,7 @@
 	  #:cl)
   (:export #:make-function-unbound! #:setq! #:psetq!)
   (:export #:make-slot-unbound!)
-  (:export #:remove-prop! #:make-unbound! #:set!)
+  (:export #:remove-prop! #:make-unbound!)
   (:export #:set-car! #:set-cdr! #:sublis! #:subst! #:subst-if!
 	   #:append! #:revappend! #:butlast! #:intersection!
 	   #:set-difference! #:set-exclusive-or! #:union!)

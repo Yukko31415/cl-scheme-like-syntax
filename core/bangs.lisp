@@ -33,7 +33,9 @@
 
 (aliases (remove-prop!    . remprop)
 	 (make-unbound!   . makunbound)
-	 (set!            . set))
+         ;; 非推奨関数なので除外
+	 ;; (set!            . set)
+         )
 
 
 ;;;; ---------------------
