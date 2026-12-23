@@ -2,13 +2,15 @@
 ;;;
 ;;; SPDX-License-Identifier: MIT
 ;;;
-;;; Copyright (C) 2026 Yukko
+;;; Copyright (C) 2026 Yukko31415
+
+
+(cl:in-package #:cl-scheme-like-syntax//package)
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax/predicates
-  (:use #:cl-scheme-like-syntax.internal/core
-	#:cl)
+(uiop:define-package cl-scheme-like-syntax/predicates
+    (:use cl-scheme-like-syntax.internal/core cl)
   (:shadow #:defstruct)
   ;; 1. Evaluation and Compilation Dictionary
   (:export #:special-operator? #:constant?)
@@ -65,7 +67,7 @@
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax/places
+(uiop:define-package cl-scheme-like-syntax/places
   (:mix #:cl-scheme-like-syntax.internal/core
 	#:cl-scheme-like-syntax/predicates
 	#:cl)
@@ -75,7 +77,7 @@
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax/bangs
+(uiop:define-package cl-scheme-like-syntax/bangs
     (:use #:cl-scheme-like-syntax.internal/core
 	  #:cl)
   (:export #:make-function-unbound! #:setq! #:psetq!)
@@ -92,7 +94,7 @@
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax/control-flow
+(uiop:define-package cl-scheme-like-syntax/control-flow
   (:mix #:cl-scheme-like-syntax.internal/core
 	#:cl-scheme-like-syntax/predicates
 	#:cl-scheme-like-syntax/places
@@ -117,7 +119,7 @@
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax/compatibility
+(uiop:define-package cl-scheme-like-syntax/compatibility
   (:mix #:cl-scheme-like-syntax.internal/core
 	#:cl-scheme-like-syntax/predicates
 	#:cl-scheme-like-syntax/places
@@ -162,7 +164,7 @@
 	   #:vector-ref))
 
 
-(uiop:define-package #:cl-scheme-like-syntax/string
+(uiop:define-package cl-scheme-like-syntax/string
   (:mix #:cl-scheme-like-syntax.internal/core
 	#:cl-scheme-like-syntax/predicates
 	#:cl-scheme-like-syntax/places
@@ -189,7 +191,7 @@
 	   #:string-upcase))
 
 
-(uiop:define-package #:cl-scheme-like-syntax/number
+(uiop:define-package cl-scheme-like-syntax/number
   (:mix #:cl-scheme-like-syntax/places
 	#:cl-scheme-like-syntax/predicates
 	#:cl-scheme-like-syntax/bangs
@@ -201,7 +203,7 @@
   (:export #:number->string #:string->number))
 
 
-(uiop:define-package #:cl-scheme-like-syntax/srfis
+(uiop:define-package cl-scheme-like-syntax/srfis
   (:mix #:cl-scheme-like-syntax/predicates
 	#:cl-scheme-like-syntax/places
 	#:cl-scheme-like-syntax/bangs
@@ -216,7 +218,7 @@
 
 
 
-(uiop:define-package #:cl-scheme-like-syntax
+(uiop:define-package cl-scheme-like-syntax
   (:documentation "The cl-scheme-like-syntax package.")
   (:nicknames #:cl-sls)
   (:mix-reexport #:cl-scheme-like-syntax/predicates

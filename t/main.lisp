@@ -1,6 +1,5 @@
 
-
-(in-package cl-scheme-like-syntax+t)
+(cl:in-package cl-scheme-like-syntax+t)
 
 
 (deftest test-all ()

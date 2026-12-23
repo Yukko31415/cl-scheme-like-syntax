@@ -14,5 +14,7 @@
     :components ((:file "package")
 		 (:file "main")))))
 
+(cl:defpackage #:cl-scheme-like-syntax+t//package (:use))
+
 
 

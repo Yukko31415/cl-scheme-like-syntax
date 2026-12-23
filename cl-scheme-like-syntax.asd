@@ -28,6 +28,10 @@
 		 (:file "number")
 		 (:file "srfis")))))
 
+(cl:defpackage #:cl-scheme-like-syntax//package (:use))
+
+
+
 
 
 
