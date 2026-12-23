@@ -2,17 +2,18 @@
 ;;;
 ;;; SPDX-License-Identifier: MIT
 ;;;
-;;; Copyright (C) 2026 Yukko
+;;; Copyright (C) 2026 Yukko31415
 
 (asdf:defsystem :cl-scheme-like-syntax
-  :description "A basic application."
-  :author      "Yukko"
+  :description "A basic library."
+  :version     (:read-file-form "VERSION.txt")
+  :author      "Yukko31415"
   :license     "MIT"
-  :version     "0.1.1"
-  :depends-on  (:trivial-indent)
+  :in-order-to     ((test-op (test-op :cl-scheme-like-syntax+t)))
+  :depends-on      (:trivial-indent)
   :serial t
   :components
-  ((:module "src"
+  ((:module "core"
     :components ((:module "internal"
 		  :components ((:file "package")
 			       (:file "common-lisp")
@@ -27,14 +28,6 @@
 		 (:file "number")
 		 (:file "srfis")))))
 
-(asdf:defsystem :cl-scheme-like-syntax/tests
-  :depends-on (:cl-scheme-like-syntax :parachute)
-  :serial t
-  :perform (test-op (op c)
-		    (unless (uiop:symbol-call :parachute :test :cl-sls/tests)
-		      (error "Tests failed")))
 
-  :components
-  ((:module "tests"
-    :components ((:file "package")
-		 (:file "main")))))
+
+
